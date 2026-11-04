@@ -1,0 +1,80 @@
+{
+  "name": "dsh-voice-input-ru",
+  "version": "0.1.0",
+  "description": "Microphone button in the DeepSeek Harness composer that dictates speech through the browser's Web Speech API into the message draft; recognition language defaults to Russian and is switchable at runtime.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.ru.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "watch": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "prepack": "npm run build",
+    "register": "bash scripts/register.sh"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ],
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.1 <0.3.0-0"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "plugin",
+    "speech-recognition",
+    "speech-to-text",
+    "voice",
+    "dictation",
+    "russian"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VToropov1337/dsh-voice-input-ru.git"
+  },
+  "homepage": "https://github.com/VToropov1337/dsh-voice-input-ru#readme",
+  "bugs": {
+    "url": "https://github.com/VToropov1337/dsh-voice-input-ru/issues"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.2",
+    "react": "^18.2.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "react": "^18.3.1",
+    "tsdown": "^0.22.14",
+    "typescript": "^5.7.3"
+  }
+}
