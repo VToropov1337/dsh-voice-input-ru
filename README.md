@@ -8,6 +8,9 @@ A microphone button for the [DeepSeek Harness](https://github.com/deepseek-ai/de
 final transcript is appended to the message draft. The recognition language
 defaults to Russian (`ru-RU`) and can be switched at runtime without a rebuild.
 
+![The microphone button in the composer](assets/screenshot-1.png)
+![Dictated Russian text appended to the message draft](assets/screenshot-2.png)
+
 ## What it does
 
 - Adds one button to the composer seat `conversation.input.right` — next to the
